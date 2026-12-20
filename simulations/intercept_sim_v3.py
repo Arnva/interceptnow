@@ -1,26 +1,12 @@
 """
-Throwable intercept drone, sim v3: guidance work on top of the v2 IMU navigation model.
+ sim v3 guidance work w IMU nav.
 
-Always uses IMU navigation (strapdown INS, no aiding) and the relative-state target filter.
-Scenarios (throw, target, IMU errors) are identical to v1/v2 for the same seed. Camera noise
-now has its own random stream so guidance changes do not reshuffle sensor noise.
-
-New in v3
+ v3
   1. Terminal speed schedule: commanded speed ramps from V_DES down to V_TERM as estimated range
-     goes from R_S1 to R_S0, so contact speed is a design parameter, not an accident.
-  2. Hybrid guidance: predicted-intercept-point (PIP) until estimated range < R_HAND, then PN.
-     R_HAND = 0 is pure PIP, R_HAND = 1e9 is pure PN.
-  3. Re-attack: a pass ends when range was inside R_ARM and then grows D_PASS above its minimum.
-     The drone then runs a turn-around mode (PIP at V_RE) until closing speed is positive again.
-  4. Altitude floor: height estimate = INS vertical channel corrected by a downward ToF
-     (0.03 m noise, 4 m range, only valid below 60 deg tilt). While the target is farther than
-     R_FLOOR_OFF the guidance adds a vertical acceleration that keeps height above Z_FLOOR.
-  Ground contact is a bounce (restitution 0.3) and is counted; crash = ground impact above V_SOFT.
-  Pass accounting: a run that never gets within R_ARM before T_PASS1 is a lost-target miss and
-  does not earn a second pass. Only a genuine flyby miss does.
-
-Usage: python3 intercept_sim_v3.py <tune|hyb|final_pip|final_hyb> [n] ['{"param": value}']
-"""
+     goes from R_S1 to R_S0, so contact speed is now design parameter.
+  2. Hybrid guidance: predicted intercept point -> proportional navigation, switches at 2m away
+  3. Re-attack: reattacks, N is pass counter and it increments when miss, deadass might change ts ahh
+  Ground contact is a bounce and is counted when crash = ground impact above V_SOFT."""
 import os
 import sys
 import time

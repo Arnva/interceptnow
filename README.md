@@ -1,2 +1,2 @@
 # interceptnow
-Interceptnow is a drone
+Interceptnow is a quadcopter that intercepts target. check documents for more info

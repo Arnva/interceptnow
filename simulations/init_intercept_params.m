@@ -51,6 +51,33 @@ p.kf.q_pos = 0.05;
 p.kf.q_vel = 0.5;
 p.kf.R_cam = diag([0.2^2, 0.2^2, 0.2^2]);
 
+% giudance +speed schedule
+p.guide.RS0         = 2.0;   
+p.guide.RS1         = 10.0;  
+p.guide.Vdes        = 8.0; 
+p.guide.vterm       = 3.0; 
+p.guide.Vre         = 4.0;    
+p.guide.turn_active = false;  
+
+% Minimum altitude barrier
+p.guide.z_min        = 0.5; 
+p.guide.R_barrier_off = 1.0;  
+p.guide.Kfz          = 8.0;   
+p.guide.Kfd          = 4.0;  
+
+% PIP / PN guidance
+p.guide.Kv  = 2.0;  
+p.guide.NPN = 3.0;
+p.guide.Ksp = 1.5;   
+p.guide.mode = 0; % 'auto:0' or 'PIP:1' or 'PN:2'
+
+% Acceleration limit
+p.guide.a_max = 12.0;
+
+% Geometric attitude controller
+p.ctrl.KR = diag([6.0, 6.0, 2.0]);
+p.ctrl.KW = diag([1.2, 1.2, 0.4]); 
+
 % [T_tot; tau_x; tau_y; tau_z] = M * [f1; f2; f3; f4]
 d = p.arm_l / sqrt(2);
 p.M = [ 1,        1,         1,        1;
